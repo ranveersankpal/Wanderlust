@@ -1,0 +1,123 @@
+<!-- <% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <h3>Booking Information:</h3>
+            <div class="mb-4">
+                <h5>Title: <%= listing.title %></h5>
+                <p><strong>Description:</strong> <%= listing.description %></p>
+                <p><strong>Image URL:</strong> <a href="<%= listing.image.url %>" target="_blank"><%= listing.image.url %></a></p>
+                <p><strong>Price:</strong> $<%= listing.price %></p>
+                <p><strong>Country:</strong> <%= listing.country %></p>
+                <p><strong>Location:</strong> <%= listing.location %></p>
+            </div>
+
+            <h3>Book this Listing:</h3>
+            <form method="post" action="/listings/<%= listing._id %>/book" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">Full Name</label>
+                    <input type="text" name="booking[fullName]" class="form-control" required>
+                    <div class="invalid-feedback">Please enter your full name</div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" name="booking[email]" class="form-control" required>
+                    <div class="invalid-feedback">Please enter a valid email address</div>
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" name="booking[phone]" class="form-control" required>
+                    <div class="invalid-feedback">Please enter a valid phone number</div>
+                </div>
+                <div class="mb-3">
+                    <label for="checkIn" class="form-label">Check-In Date</label>
+                    <input type="date" name="booking[checkIn]" class="form-control" required>
+                    <div class="invalid-feedback">Please select a check-in date</div>
+                </div>
+                <div class="mb-3">
+                    <label for="checkOut" class="form-label">Check-Out Date</label>
+                    <input type="date" name="booking[checkOut]" class="form-control" required>
+                    <div class="invalid-feedback">Please select a check-out date</div>
+                </div>
+                
+                <button class="btn btn-dark book-btn mt-3 mb-2">Submit Booking</button>
+            </form>
+        </div>
+    </div>
+</body> -->
+
+
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <h3>Book this Listing:</h3>
+
+            <!-- Display Listing Details -->
+            <div class="mb-3">
+                <label class="form-label"><strong>Title:</strong></label>
+                <p><%= listing.title %></p>
+            </div>
+            <div class="mb-3">
+                <label class="form-label"><strong>Description:</strong></label>
+                <p><%= listing.description %></p>
+            </div>
+            <div class="mb-3">
+                <label class="form-label"><strong>Image URL:</strong></label>
+                <p><a href="<%= listing.image.url %>" target="_blank"><%= listing.image.url %></a></p>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label class="form-label"><strong>Price:</strong></label>
+                    <p>$<%= listing.price %></p>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label"><strong>Country:</strong></label>
+                    <p><%= listing.country %></p>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label"><strong>Location:</strong></label>
+                <p><%= listing.location %></p>
+            </div>
+
+            <!-- Booking Form -->
+            <form method="post" action="/listings/<%= listing._id %>/book" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">Full Name</label>
+                    <input type="text" name="booking[fullName]" class="form-control" required>
+                    <div class="invalid-feedback">Please enter your full name</div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" name="booking[email]" class="form-control" required>
+                    <div class="invalid-feedback">Please enter a valid email address</div>
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" name="booking[phone]" class="form-control" required>
+                    <div class="invalid-feedback">Please enter a valid phone number</div>
+                </div>
+                <div class="mb-3">
+                    <label for="checkIn" class="form-label">Check-In Date</label>
+                    <input type="date" name="booking[checkIn]" class="form-control" required>
+                    <div class="invalid-feedback">Please select a check-in date</div>
+                </div>
+                <div class="mb-3">
+                    <label for="checkOut" class="form-label">Check-Out Date</label>
+                    <input type="date" name="booking[checkOut]" class="form-control" required>
+                    <div class="invalid-feedback">Please select a check-out date</div>
+                </div>
+                
+                <button class="btn btn-dark mt-3 mb-2">Submit Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pop-Up Alert for Booking Success -->
+    <% if (req.query.success) { %>
+    <script>
+        alert('Booking successful!');
+    </script>
+    <% } %>
+</body>

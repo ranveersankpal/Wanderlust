@@ -1,0 +1,63 @@
+
+
+<% layout("/layouts/boilerplate") %>
+<body>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+            <h3>Book this Listing:</h3>
+
+            <form id="bookingForm" method="post" action="/listings/<%= listing._id %>/book" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Title:</strong></label>
+                    <p><%= listing.title %></p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Description:</strong></label>
+                    <p><%= listing.description %></p>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label"><strong>Price:</strong></label>
+                        <p>$<%= listing.price %></p>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label"><strong>Country:</strong></label>
+                        <p><%= listing.country %></p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Location:</strong></label>
+                    <p><%= listing.location %></p>
+                </div>
+                
+                <button type="submit" class="btn btn-dark edit-btn mt-3 mb-2">Book</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const form = event.target;
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                });
+                
+                if (response.ok) {
+                    alert('Booking Successful!');
+                    window.location.href = '/listings';
+                } else {
+                    alert('Something went wrong. Please try again.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            }
+        });
+    </script>
+</body>
